@@ -18,7 +18,10 @@ This project documents the architectural shift from a single monolithic Raspberr
 The cluster consists of two Raspberry Pi nodes communicating over a Tailscale VPN (`100.x.x.x`):
 
 - **Node 1 (The Brain):** Handles mission-critical services requiring high availability (Pi-hole, Unbound, Home Assistant, Vaultwarden, CrowdSec, NetAlertX).
-- **Node 2 (The Muscle):** Handles media and storage workloads utilizing an external 1TB SSD (Jellyfin, Transmission, Dockge).
+- **Node 2 (Storage):** Shares the external 1TB SSD (Samba, Filebrowser, Scrutiny) and stores every node's restic backups.
+- **Media server (laptop):** The media stack (Jellyfin, Seerr, Radarr/Sonarr, Prowlarr, Transmission, Bazarr), books and personal apps moved here once they outgrew the Pis.
+
+📘 **Full walkthrough of how everything fits together (networking, DNS, tunnels, services, backups, monitoring):** [docs/homelab-guide.md](docs/homelab-guide.md)
 
 ## Tech Stack
 
